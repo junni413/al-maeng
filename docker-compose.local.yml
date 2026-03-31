@@ -28,6 +28,24 @@ services:
       - ./local-redis-data:/data
     networks:
       - almaeng-network
+  
+  elasticsearch:
+    build:
+      context: ./infra/elasticsearch
+    container_name: almaeng-es-local
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_local_data:/usr/share/elasticsearch/data
+    networks:
+      - almaeng-network
+
+volumes:
+  es_local_data:
 
 networks:
   almaeng-network:

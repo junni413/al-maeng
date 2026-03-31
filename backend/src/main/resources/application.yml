@@ -33,6 +33,10 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
     clean-disabled: true
+  
+  # Elasticsearch Configuration
+  elasticsearch:
+    uris: http://localhost:9200
 
 # Mattermost Webhook (URL은 .env 등의 MATTERMOST_WEBHOOK_URL)
 notification:
@@ -82,3 +86,7 @@ cloud:
       static: ap-northeast-2
     s3:
       bucket: ${S3_BUCKET_NAME}
+
+logging:
+  level:
+    org.springframework.data.elasticsearch.client.WIRE: TRACE
